@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FormField from '../components/FormField';
 import { colors, radius, spacing, typography } from '../constants/theme';
@@ -16,17 +17,19 @@ import { categories, formatDeadline, tasks } from '../data/mock';
 const PRIORITIES = ['High', 'Medium', 'Low'];
 const REMIND_OPTIONS = ['30 min before start', '1 hour before start', '1 day before deadline'];
 
-export default function EditTaskScreen({ navigation, route }) {
+export default function EditTaskScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
   const existing = useMemo(
-    () => tasks.find((t) => t.id === route.params?.taskId),
-    [route.params?.taskId]
+    () => tasks.find((t) => t.id === params.taskId),
+    [params.taskId]
   );
   const isEdit = Boolean(existing);
 
   const [title, setTitle] = useState(existing?.title ?? '');
   const [description, setDescription] = useState(existing?.description ?? '');
   const [categoryId, setCategoryId] = useState(
-    existing?.categoryId ?? route.params?.categoryId ?? categories[0]?.id
+    existing?.categoryId ?? params.categoryId ?? categories[0]?.id
   );
   const [priority, setPriority] = useState(existing?.priority ?? 'Medium');
   const [remind, setRemind] = useState(existing?.remind ?? false);
@@ -35,17 +38,18 @@ export default function EditTaskScreen({ navigation, route }) {
   const startLabel = existing ? formatDeadline(existing.startAt) : 'Today · 10:00 AM';
   const deadlineLabel = existing ? formatDeadline(existing.deadline) : 'Today · 6:00 PM';
 
-  const save = () => navigation.goBack();
+  const save = () => router.back();
 
   const remove = () => {
     Alert.alert('Delete task', `Remove “${title || 'this task'}”?`, [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => navigation.goBack() },
+      { text: 'Delete', style: 'destructive', onPress: () => router.back() },
     ]);
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
+      <Stack.Screen options={{ title: isEdit ? 'Edit Task' : 'Add Task' }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <FormField
           label="Title"

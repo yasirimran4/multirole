@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { CommonActions } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import EmptyState from '../components/EmptyState';
@@ -16,7 +16,8 @@ import { filterTasks, tasks as seedTasks } from '../data/mock';
 
 const TABS = ['Today', 'Upcoming', 'Overdue', 'Completed'];
 
-export default function DashboardScreen({ navigation }) {
+export default function DashboardScreen() {
+  const router = useRouter();
   const [tab, setTab] = useState('Today');
   const [tasks, setTasks] = useState(seedTasks);
 
@@ -36,11 +37,7 @@ export default function DashboardScreen({ navigation }) {
           <Text style={styles.sub}>All roles · due at a glance</Text>
         </View>
         <Pressable
-          onPress={() =>
-            navigation.dispatch(
-              CommonActions.reset({ index: 0, routes: [{ name: 'Login' }] })
-            )
-          }
+          onPress={() => router.replace('/login')}
           hitSlop={8}
           style={styles.logout}
         >
@@ -87,14 +84,16 @@ export default function DashboardScreen({ navigation }) {
           <TaskItem
             task={item}
             overdue={tab === 'Overdue'}
-            onPress={() => navigation.navigate('EditTask', { taskId: item.id })}
+            onPress={() =>
+              router.push({ pathname: '/edit-task', params: { taskId: item.id } })
+            }
             onToggle={() => toggleTask(item.id)}
           />
         )}
       />
 
       <Pressable
-        onPress={() => navigation.navigate('EditTask', {})}
+        onPress={() => router.push('/edit-task')}
         style={({ pressed }) => [styles.fab, pressed && { opacity: 0.9 }]}
       >
         <Ionicons name="add" size={28} color="#fff" />

@@ -2,7 +2,7 @@
 
 Multi-role personal task and productivity app for students who juggle academics, freelancing, and other work.
 
-Built with **Expo** and **React Native** (PUCIT BSSE semester project).
+Built with **Expo**, **React Native**, and **Expo Router** (file-based navigation) for the PUCIT BSSE semester project.
 
 ## Run locally
 

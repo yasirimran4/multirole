@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import EmptyState from '../components/EmptyState';
 import TaskItem from '../components/TaskItem';
 import { colors, spacing, typography } from '../constants/theme';
 import { getCategoryById, tasks as seedTasks } from '../data/mock';
 
-export default function CategoryTasksScreen({ navigation, route }) {
-  const category = getCategoryById(route.params?.categoryId);
+export default function CategoryTasksScreen() {
+  const router = useRouter();
+  const { categoryId } = useLocalSearchParams();
+  const category = getCategoryById(categoryId);
   const [tasks, setTasks] = useState(seedTasks);
 
   const list = useMemo(
@@ -41,7 +44,10 @@ export default function CategoryTasksScreen({ navigation, route }) {
         </View>
         <Pressable
           onPress={() =>
-            navigation.navigate('EditCategory', { categoryId: category.id })
+            router.push({
+              pathname: '/edit-category',
+              params: { categoryId: category.id },
+            })
           }
           hitSlop={8}
         >
@@ -64,7 +70,9 @@ export default function CategoryTasksScreen({ navigation, route }) {
         renderItem={({ item }) => (
           <TaskItem
             task={item}
-            onPress={() => navigation.navigate('EditTask', { taskId: item.id })}
+            onPress={() =>
+              router.push({ pathname: '/edit-task', params: { taskId: item.id } })
+            }
             onToggle={() => toggleTask(item.id)}
           />
         )}
@@ -72,7 +80,10 @@ export default function CategoryTasksScreen({ navigation, route }) {
 
       <Pressable
         onPress={() =>
-          navigation.navigate('EditTask', { categoryId: category.id })
+          router.push({
+            pathname: '/edit-task',
+            params: { categoryId: category.id },
+          })
         }
         style={({ pressed }) => [styles.fab, pressed && { opacity: 0.9 }]}
       >

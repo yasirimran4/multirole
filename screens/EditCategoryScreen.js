@@ -7,33 +7,35 @@ import {
   Text,
   View,
 } from 'react-native';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import FormField from '../components/FormField';
 import { colors, radius, spacing, typography } from '../constants/theme';
 import { categoryColors, getCategoryById } from '../data/mock';
 
-export default function EditCategoryScreen({ navigation, route }) {
-  const existing = route.params?.categoryId
-    ? getCategoryById(route.params.categoryId)
-    : null;
+export default function EditCategoryScreen() {
+  const router = useRouter();
+  const { categoryId } = useLocalSearchParams();
+  const existing = categoryId ? getCategoryById(categoryId) : null;
   const isEdit = Boolean(existing);
 
   const [name, setName] = useState(existing?.name ?? '');
   const [color, setColor] = useState(existing?.color ?? categoryColors[0]);
 
   const save = () => {
-    navigation.goBack();
+    router.back();
   };
 
   const remove = () => {
     Alert.alert('Delete category', `Remove “${name || 'this category'}”?`, [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => navigation.goBack() },
+      { text: 'Delete', style: 'destructive', onPress: () => router.back() },
     ]);
   };
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
+      <Stack.Screen options={{ title: isEdit ? 'Edit Category' : 'Add Category' }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <FormField
           label="Category name"

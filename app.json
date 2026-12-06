@@ -4,18 +4,22 @@
     "slug": "multirole",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "multirole",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "plugins": [
+      "expo-router"
+    ],
     "splash": {
       "resizeMode": "contain",
       "backgroundColor": "#F7F8FA"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "pk.edu.pucit.rnstarter"
+      "bundleIdentifier": "pk.edu.pucit.multirole"
     },
     "android": {
-      "package": "edu.pucit.rnstarter",
+      "package": "edu.pucit.multirole",
       "adaptiveIcon": {
         "backgroundColor": "#F7F8FA"
       }
