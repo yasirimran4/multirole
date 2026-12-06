@@ -1,31 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import RootNavigator from './navigation/RootNavigator';
 
 export default function App() {
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>MultiRole</Text>
-      <Text style={styles.sub}>Expo project setup — more screens coming next.</Text>
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <RootNavigator />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F5F6F8',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#1A1D26',
-    marginBottom: 8,
-  },
-  sub: {
-    fontSize: 14,
-    color: '#5C6370',
-    textAlign: 'center',
-  },
-});
